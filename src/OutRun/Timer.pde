@@ -4,6 +4,10 @@ Timer spawnTimer;
 
 // Reusable Timer Class
 
+char screen = 's';  // start, play, game over, win
+int score = 0;
+
+
 class Timer {
   int startTime; 
   int totalTime; 
@@ -26,5 +30,8 @@ class Timer {
     } else {
       return false;
     }
+    
+
+ }
   }
-}
+

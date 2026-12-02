@@ -19,7 +19,7 @@ void setup() {
 }
 
 void draw() {
-  background(#A3B18A);
+  background(#FFFBF1);
   o1.display();
   o2.display();
 

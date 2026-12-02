@@ -12,7 +12,7 @@ class Obstacle {
     this.y = y;
     w = 50;
     h = 50;
-    c1 = color(#967D67);
+    c1 = color(#624C40);
     p1 = loadImage("Brick.png");
   }
 

@@ -8,6 +8,7 @@ Obstacle o2;
 float x, y;
 float speed = 4;
 boolean wPressed, aPressed, sPressed, dPressed;
+int playStartedAt;
 void setup() {
   size(800, 800, P3D);
   p1 = new Player();
@@ -35,7 +36,56 @@ void draw() {
   //fill(100, 150, 255);
   //box(50);
   //popMatrix();
+textSize(20);
+
+  switch (screen) {
+    case 's':
+      drawStart();
+      break;
+    case 'p':
+      drawPlay();
+      break;
+    case 'g':
+      drawGameOver();
+      break;
+    case 'w':
+      drawWin();
+      break;
+  }
 }
+void drawStart() {
+  text("Press SPACE to start", 500, 50);
+}
+
+void drawPlay() {
+   playStartedAt = millis();
+    int elapsed = millis() - playStartedAt;
+  int secondsLeft = max(0, ceil((5000 - elapsed) / 1000.0f));
+  
+    drawScorePanel();
+  text("Time left: " + secondsLeft, 30, 120);
+   if (elapsed >= 5000) {
+    screen = 'g';
+  }
+}
+
+void drawScorePanel() {
+  text("Score: " + score, 30, 85);
+}
+
+void drawGameOver() {
+  text("Game Over. Final score: " + score, 30, 50);
+}
+
+void drawWin() {
+  text("You win! Final score: " + score, 30, 50);
+}
+
+
+
+
+
+ 
 
 
 void keyPressed() {
@@ -48,6 +98,7 @@ void keyPressed() {
   }else if(key == 'd') {
   p1.move('d');
   }
+  
  
   
   if(key == 'i') {
@@ -59,7 +110,10 @@ void keyPressed() {
   }else if(key == 'l') {
   p2.move('l');
   }
-  
+  if (screen == 's' && key == ' ') {
+    score = 0;
+    screen = 'p';
+  }
 }
 
 void keyReleased() {

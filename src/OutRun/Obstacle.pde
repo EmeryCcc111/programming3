@@ -17,6 +17,7 @@ class Obstacle {
   }
 
   // Member Methods
+  // This is what I was responsible for coding.
   void display() {
     // TODO: add image and remove rect
     // image(p1,x,y);

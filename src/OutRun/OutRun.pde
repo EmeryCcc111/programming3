@@ -63,14 +63,14 @@ void drawPlay() {
   int secondsLeft = max(0, ceil((5000 - elapsed) / 1000.0f));
   
     drawScorePanel();
-  text("Time left: " + secondsLeft, 30, 120);
+  text("Time left: " + secondsLeft, 500, 120);
    if (elapsed >= 5000) {
     screen = 'g';
   }
 }
 
 void drawScorePanel() {
-  text("Score: " + score, 30, 85);
+  text("Score: " + score, 500, 85);
 }
 
 void drawGameOver() {

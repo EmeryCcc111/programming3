@@ -1,12 +1,11 @@
 // Nidhi Nambudripad
 
 Timer spawnTimer;
-
 // Reusable Timer Class
 
 char screen = 's';  // start, play, game over, win
 int score = 0;
-
+int duration = 5000;
 
 class Timer {
   int startTime; 
@@ -31,6 +30,14 @@ class Timer {
       return false;
     }
     
+
+ }
+ int getRemainingSeconds() {
+ int passedTime = millis() - startTime;
+ int remainingMillis = max(0, totalTime - passedTime);
+ return ceil(remainingMillis / 1000.0);
+ }
+  }
 
  }
   }

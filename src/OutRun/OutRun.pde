@@ -1,5 +1,6 @@
 //Dennis Tokhtuev
 
+
 Player p1;
 Player p2;
 Obstacle o1;
@@ -17,6 +18,7 @@ void setup() {
   o2 = new Obstacle(150, 150);
   x = width/2;
   y = height/2;
+  spawnTimer = new Timer(duration);
 }
 
 void draw() {
@@ -30,27 +32,27 @@ void draw() {
   //if (dPressed) x += speed;
   p1.display();
   p2.display();
-
+  fill(0);
   //pushMatrix();
   //translate(x, y, 0);
   //fill(100, 150, 255);
   //box(50);
   //popMatrix();
-textSize(20);
+  textSize(20);
 
   switch (screen) {
-    case 's':
-      drawStart();
-      break;
-    case 'p':
-      drawPlay();
-      break;
-    case 'g':
-      drawGameOver();
-      break;
-    case 'w':
-      drawWin();
-      break;
+  case 's':
+    drawStart();
+    break;
+  case 'p':
+    drawPlay();
+    break;
+  case 'g':
+    drawGameOver();
+    break;
+  case 'w':
+    drawWin();
+    break;
   }
 }
 void drawStart() {
@@ -58,13 +60,9 @@ void drawStart() {
 }
 
 void drawPlay() {
-   playStartedAt = millis();
-    int elapsed = millis() - playStartedAt;
-  int secondsLeft = max(0, ceil((5000 - elapsed) / 1000.0f));
-  
-    drawScorePanel();
-  text("Time left: " + secondsLeft, 500, 120);
-   if (elapsed >= 5000) {
+  drawScorePanel();
+  text("Time left: " + spawnTimer.getRemainingSeconds(), 500, 120);
+  if (spawnTimer.isFinished()) {
     screen = 'g';
   }
 }
@@ -85,30 +83,30 @@ void drawWin() {
 
 
 
- 
+
 
 
 void keyPressed() {
-  if(key == 'w') {
-  p1.move('w');
-  }else if(key == 's') {
-  p1.move('s');
-  }else if(key == 'a') {
-  p1.move('a');
-  }else if(key == 'd') {
-  p1.move('d');
+  if (key == 'w') {
+    p1.move('w');
+  } else if (key == 's') {
+    p1.move('s');
+  } else if (key == 'a') {
+    p1.move('a');
+  } else if (key == 'd') {
+    p1.move('d');
   }
-  
- 
-  
-  if(key == 'i') {
-  p2.move('i');
-  }else if(key == 'k') {
-  p2.move('k');
-  }else if(key == 'j') {
-  p2.move('j');
-  }else if(key == 'l') {
-  p2.move('l');
+  spawnTimer.start();
+
+
+  if (key == 'i') {
+    p2.move('i');
+  } else if (key == 'k') {
+    p2.move('k');
+  } else if (key == 'j') {
+    p2.move('j');
+  } else if (key == 'l') {
+    p2.move('l');
   }
   if (screen == 's' && key == ' ') {
     score = 0;

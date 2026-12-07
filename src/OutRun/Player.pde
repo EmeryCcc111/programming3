@@ -94,7 +94,7 @@ class Player {
     nextX = constrain(nextX, 0, width - w);
     nextY = constrain(nextY, 0, height - h);
 
-    // Only apply the move if the new box does not overlap either obstacle
+    // Only have the move if the new box does not overlap either obstacle
     if (!hitsObstacle(nextX, nextY, ob1) && !hitsObstacle(nextX, nextY, ob2)) {
       x = nextX;
       y = nextY;
